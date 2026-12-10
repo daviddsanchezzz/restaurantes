@@ -43,7 +43,7 @@ export default function HomePage() {
 
   return (
     <div className="fixed inset-x-0 top-0 bottom-[calc(65px+env(safe-area-inset-bottom))]">
-      <MapView className="absolute inset-0" items={filtered} selectedId={selected} onSelect={setSelected} userPos={userPos} padding={{ top: 140, bottom: sel ? 230 : 90 }} />
+      <MapView className="absolute inset-0" items={filtered} selectedId={selected} onSelect={setSelected} userPos={userPos} padding={{ top: 175, bottom: sel ? 230 : 90 }} />
 
       <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto flex max-w-xl flex-col gap-2.5 px-4 pt-[max(env(safe-area-inset-top),16px)]">
         <div className="pointer-events-auto flex gap-2">

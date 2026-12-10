@@ -88,7 +88,7 @@ export default function DetailPage() {
         </div>
 
         {r.lat != null && r.lng != null && (
-          <MapView className="h-28 overflow-hidden rounded-2xl border border-line" items={[r]} interactive={false} selectedId={r.id} padding={{ top: 10, bottom: 10 }} />
+          <MapView className="relative h-28 overflow-hidden rounded-2xl border border-line" items={[r]} interactive={false} selectedId={r.id} padding={{ top: 10, bottom: 10 }} />
         )}
 
         <div className="flex gap-2.5">

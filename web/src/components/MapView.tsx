@@ -110,5 +110,11 @@ export function MapView({ items, selectedId, onSelect, interactive = true, class
     m.flyTo({ center: [userPos.lng, userPos.lat], zoom: Math.max(m.getZoom(), 14) })
   }, [userPos])
 
-  return <div ref={box} className={className} role="application" aria-label="Mapa de restaurantes" />
+  // MapLibre le impone `position: relative` a su contenedor (su CSS no está en una capa y gana a las clases
+  // de Tailwind), así que el mapa vive en un hijo que rellena al padre, que es quien recibe el tamaño.
+  return (
+    <div className={className} role="application" aria-label="Mapa de restaurantes">
+      <div ref={box} style={{ position: 'absolute', inset: 0 }} />
+    </div>
+  )
 }
