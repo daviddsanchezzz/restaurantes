@@ -21,7 +21,7 @@ export function RequireAuth() {
 export function TabsLayout() {
   return (
     <>
-      <main className="mx-auto min-h-dvh max-w-xl pb-24">
+      <main className="mx-auto min-h-dvh max-w-xl pt-[env(safe-area-inset-top)] pb-[calc(6rem+env(safe-area-inset-bottom))]">
         <Outlet />
       </main>
       <BottomNav />
@@ -32,7 +32,7 @@ export function TabsLayout() {
 /** Pantallas a pantalla completa (formularios, fichas…). */
 export function StackLayout() {
   return (
-    <main className="mx-auto min-h-dvh max-w-xl px-5 pb-28">
+    <main className="mx-auto min-h-dvh max-w-xl px-5 pt-[env(safe-area-inset-top)] pb-[calc(7rem+env(safe-area-inset-bottom))]">
       <Outlet />
     </main>
   )

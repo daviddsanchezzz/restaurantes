@@ -201,7 +201,7 @@ export function ErrorNote({ children }: { children: ReactNode }) {
 }
 
 export function InfoNote({ children }: { children: ReactNode }) {
-  return <div role="status" className="flex items-start gap-2.5 rounded-xl bg-olive-soft px-3.5 py-2.5 text-sm text-olive-dark"><Check size={18} className="mt-0.5 shrink-0 text-olive" />{children}</div>
+  return <div role="status" className="flex items-start gap-2.5 rounded-xl bg-olive-soft px-3.5 py-2.5 text-sm text-olive-dark"><Check size={18} className="mt-0.5 shrink-0 text-olive" /><div className="min-w-0">{children}</div></div>
 }
 
 export function PageHeader({ title, subtitle, left, right }: { title: string; subtitle?: string; left?: ReactNode; right?: ReactNode }) {

@@ -22,7 +22,7 @@ export function FilterSheet({ open, onClose, all, count }: { open: boolean; onCl
   return (
     <div className="fixed inset-0 z-50">
       <button type="button" aria-label="Cerrar filtros" onClick={onClose} className="absolute inset-0 bg-ink/50" />
-      <div role="dialog" aria-modal="true" aria-label="Filtros" className="pb-safe absolute inset-x-0 bottom-0 mx-auto max-h-[88dvh] max-w-xl overflow-y-auto rounded-t-[28px] bg-paper px-5 pt-3 pb-24">
+      <div role="dialog" aria-modal="true" aria-label="Filtros" className="absolute inset-x-0 bottom-0 mx-auto max-h-[88dvh] max-w-xl overflow-y-auto rounded-t-[28px] bg-paper px-5 pt-3 pb-[max(calc(env(safe-area-inset-bottom)+6rem),6rem)]">
         <div className="mx-auto mb-3 h-1.5 w-11 rounded-full bg-[#D5C9B8]" />
         <div className="mb-3 flex items-center justify-between">
           <h2 className="m-0 font-display text-2xl font-semibold">Filtros</h2>

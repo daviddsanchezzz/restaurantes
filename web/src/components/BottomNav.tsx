@@ -15,7 +15,7 @@ function Item({ to, label, icon, end }: { to: string; label: string; icon: React
 export function BottomNav() {
   return (
     <nav aria-label="Principal" className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white">
-      <div className="mx-auto grid max-w-xl grid-cols-5 items-center px-2 pb-2">
+      <div className="mx-auto grid max-w-xl grid-cols-5 items-center px-2 pb-3">
         <Item to="/lista" label="Lista" icon={<List size={24} />} />
         <Item to="/donde" label="¿Dónde?" icon={<Compass size={24} />} />
         <NavLink to="/" end aria-label="Mapa" className={({ isActive }) => cx('mx-auto -mt-6 flex size-[60px] items-center justify-center rounded-full border-4 border-white bg-tomato text-white shadow-[0_4px_12px_rgba(184,63,36,.35)]', isActive && 'ring-4 ring-tomato-soft')}>

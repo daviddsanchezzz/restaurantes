@@ -52,7 +52,7 @@ export default function InvitePage() {
         {error && <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>}
       </div>
 
-      <div className="pb-safe fixed inset-x-0 bottom-0 mx-auto flex max-w-md gap-2.5 bg-paper px-6 pt-3 pb-5">
+      <div className="fixed inset-x-0 bottom-0 mx-auto flex max-w-md gap-2.5 bg-paper px-6 pt-3 pb-[max(env(safe-area-inset-bottom),20px)]">
         {!user ? (
           <>
             <LinkButton to={`/entrar?next=${next}`} variant="secondary" className="flex-1">Entrar</LinkButton>

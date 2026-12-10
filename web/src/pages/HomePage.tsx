@@ -43,9 +43,9 @@ export default function HomePage() {
 
   return (
     <div className="fixed inset-x-0 top-0 bottom-[calc(65px+env(safe-area-inset-bottom))]">
-      <MapView className="absolute inset-0" items={filtered} selectedId={selected} onSelect={setSelected} userPos={userPos} padding={{ top: 130, bottom: sel ? 230 : 90 }} />
+      <MapView className="absolute inset-0" items={filtered} selectedId={selected} onSelect={setSelected} userPos={userPos} padding={{ top: 140, bottom: sel ? 230 : 90 }} />
 
-      <div className="pt-safe pointer-events-none absolute inset-x-0 top-0 mx-auto flex max-w-xl flex-col gap-2.5 px-4 pt-4">
+      <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto flex max-w-xl flex-col gap-2.5 px-4 pt-[max(env(safe-area-inset-top),16px)]">
         <div className="pointer-events-auto flex gap-2">
           <label className="flex h-12 flex-1 items-center gap-2.5 rounded-[14px] bg-white px-3.5 shadow-[0_2px_10px_rgba(35,26,20,.16)]">
             <Search size={20} className="text-muted" />

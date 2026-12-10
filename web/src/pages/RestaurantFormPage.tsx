@@ -166,7 +166,7 @@ function RestaurantForm({ initial }: { initial?: Restaurant }) {
       )}
 
       {error && <ErrorNote>{error}</ErrorNote>}
-      <div className="pb-safe fixed inset-x-0 bottom-0 mx-auto max-w-xl bg-paper px-5 pt-3 pb-5">
+      <div className="fixed inset-x-0 bottom-0 mx-auto max-w-xl bg-paper px-5 pt-3 pb-[max(env(safe-area-inset-bottom),20px)]">
         <Button type="submit" className="w-full" disabled={save.isPending || busy !== null}>{save.isPending ? 'Guardando…' : initial ? 'Guardar cambios' : 'Guardar restaurante'}</Button>
       </div>
     </form>
