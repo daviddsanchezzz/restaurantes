@@ -23,7 +23,7 @@ export default function ImportPage() {
   const cities = new Set(rows.map((r) => r.city).filter(Boolean)).size
   const missingCity = rows.filter((r) => !r.city).length
 
-  const run = useAppMutation(() => importRestaurants(rows.map(({ name, city, maps_url }) => ({ name, city: city?.trim() || null, maps_url }))), { onSuccess: (n) => setDone(n) })
+  const run = useAppMutation(() => importRestaurants(rows.map(({ name, city, maps_url, notes }) => ({ name, city: city?.trim() || null, maps_url, notes }))), { onSuccess: (n) => setDone(n) })
 
   if (done !== null)
     return (
@@ -49,7 +49,7 @@ export default function ImportPage() {
             {rows.map((r) => (
               <li key={r.index} className="flex min-h-[52px] items-center gap-2.5 rounded-[14px] border border-line bg-white py-1 pr-2 pl-3.5">
                 <button type="button" aria-label={`Quitar ${r.name}`} onClick={() => setSkipped(new Set(skipped).add(r.index))} className="flex size-8 shrink-0 items-center justify-center text-olive"><Check size={18} strokeWidth={2.4} /></button>
-                <span className="min-w-0 flex-1 truncate text-[15px] font-bold">{r.name}</span>
+                <span className="min-w-0 flex-1"><span className="block truncate text-[15px] font-bold">{r.name}</span>{r.notes && <span className="block truncate text-xs text-muted">{r.notes}</span>}</span>
                 <input aria-label={`Ciudad de ${r.name}`} value={r.city ?? ''} onChange={(e) => setCityOverride({ ...cityOverride, [r.index]: e.target.value })} placeholder="Ciudad" className={`h-10 w-28 rounded-lg border px-2.5 text-sm outline-none focus:border-ink ${r.city ? 'border-transparent bg-sand' : 'border-tomato bg-tomato-soft'}`} />
               </li>
             ))}

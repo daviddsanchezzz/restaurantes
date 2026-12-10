@@ -85,7 +85,7 @@ export async function deleteRestaurant(id: string) {
   ok(await supabase.from('restaurants').delete().eq('id', id))
 }
 
-export async function importRestaurants(items: { name: string; city: string | null; maps_url: string | null }[]): Promise<number> {
+export async function importRestaurants(items: { name: string; city: string | null; maps_url: string | null; notes?: string | null }[]): Promise<number> {
   let total = 0
   for (let i = 0; i < items.length; i += 400) {
     const chunk = items.slice(i, i + 400).map((x) => ({ ...x, source: 'apple-notes' }))
