@@ -97,6 +97,57 @@ export async function geocode(query: string): Promise<Place | null> {
   }
 }
 
+// ---- Búsqueda de un sitio DENTRO de una ciudad ----
+// Sin acotar, Nominatim devuelve cualquier "Pirata" o "Victoria" de Galicia (o una tienda de ropa).
+type Box = { south: number; north: number; west: number; east: number }
+const cityBoxes = new Map<string, Box | null>()
+const PLACE_CLASSES = new Set(['amenity', 'tourism', 'leisure', 'craft', 'natural'])
+const FOOD_SHOPS = new Set(['bakery', 'pastry', 'coffee', 'deli', 'confectionery', 'ice_cream', 'convenience', 'alcohol', 'wine'])
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+async function cityBox(city: string): Promise<Box | null> {
+  const key = city.trim().toLowerCase()
+  if (cityBoxes.has(key)) return cityBoxes.get(key) ?? null
+  let box: Box | null = null
+  try {
+    const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=es&q=${encodeURIComponent(city)}`)
+    if (res.ok) {
+      const [hit] = (await res.json()) as { boundingbox?: string[] }[]
+      if (hit?.boundingbox) {
+        const [south, north, west, east] = hit.boundingbox.map(Number)
+        const pad = 0.02 // ~2 km: incluye el área metropolitana cercana
+        box = { south: south - pad, north: north + pad, west: west - pad, east: east + pad }
+      }
+    }
+  } catch { /* sin caja: no se podrá acotar */ }
+  cityBoxes.set(key, box)
+  await sleep(1100) // Nominatim: máx. 1 petición por segundo
+  return box
+}
+
+/**
+ * Busca un restaurante por nombre acotado a la ciudad y solo acepta locales (bares, restaurantes,
+ * cafés, pastelerías…), no tiendas, despachos ni pueblos con el mismo nombre. Si no hay caja de la ciudad, no busca.
+ */
+export async function geocodeInCity(name: string, city: string): Promise<Place | null> {
+  const box = await cityBox(city)
+  if (!box) return null
+  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=8&accept-language=es&bounded=1&viewbox=${box.west},${box.north},${box.east},${box.south}&q=${encodeURIComponent(name)}`
+  try {
+    const res = await fetch(url)
+    if (!res.ok) return null
+    const hits = (await res.json()) as { lat: string; lon: string; display_name: string; class?: string; category?: string; type: string; address?: NominatimAddress }[]
+    const hit = hits.find((h) => {
+      const cls = h.category ?? h.class ?? ''
+      return PLACE_CLASSES.has(cls) || (cls === 'shop' && FOOD_SHOPS.has(h.type))
+    })
+    if (!hit) return null
+    return { lat: Number(hit.lat), lng: Number(hit.lon), city: cityOf(hit.address), country: hit.address?.country ?? null, address: hit.display_name }
+  } catch {
+    return null
+  }
+}
+
 /** Ciudad y dirección a partir de coordenadas. */
 export async function reverseGeocode(lat: number, lng: number): Promise<Omit<Place, 'lat' | 'lng'> | null> {
   const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=es&lat=${lat}&lon=${lng}`

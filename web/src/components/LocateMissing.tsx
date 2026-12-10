@@ -2,7 +2,7 @@ import { MapPinned } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { saveRestaurant, type Restaurant } from '../data/api'
 import { useAppMutation, useCanEdit } from '../data/hooks'
-import { geocode } from '../lib/maps'
+import { geocodeInCity } from '../lib/maps'
 import { Button } from './ui'
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -29,7 +29,7 @@ export function LocateMissing({ list, ownerId }: { list: Restaurant[]; ownerId: 
     setState({ done: 0, total: queue.length, found })
     for (let i = 0; i < queue.length && !stop.current; i++) {
       const r = queue[i]
-      const place = await geocode(`${r.name}, ${r.city}`)
+      const place = await geocodeInCity(r.name, r.city!)
       if (place) {
         await save.mutateAsync({ id: r.id, lat: place.lat, lng: place.lng, address: r.address ?? place.address })
         found++
