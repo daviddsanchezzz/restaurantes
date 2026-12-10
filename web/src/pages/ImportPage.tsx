@@ -62,7 +62,7 @@ export default function ImportPage() {
       <div className="fixed inset-x-0 bottom-0 mx-auto flex max-w-xl gap-2.5 bg-paper px-5 pt-3 pb-[max(env(safe-area-inset-bottom),20px)]">
         <Button variant="secondary" className="flex-1" onClick={() => nav(-1)}>Cancelar</Button>
         <Button className="flex-[2]" disabled={rows.length === 0 || run.isPending} onClick={() => { setError(null); run.mutate(undefined, { onError: (e) => setError(errMsg(e)) }) }}>
-          {run.isPending ? 'Importando…' : rows.length ? `Importar ${rows.length} restaurantes` : 'Importar'}
+          {run.isPending ? 'Importando…' : rows.length ? `Importar ${rows.length}` : 'Importar'}
         </Button>
       </div>
     </div>
